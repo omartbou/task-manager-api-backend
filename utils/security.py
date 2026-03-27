@@ -4,11 +4,8 @@ import logging
 logger = logging.getLogger(__name__)
 
 def hash_password(password: str) -> str:
-    """
-    Hash a password using bcrypt with proper truncation to 72 bytes.
-    """
+
     try:
-        # Truncate to 72 bytes (UTF‑8 encoding)
         password_bytes = password.encode('utf-8')[:72]
         logger.debug(f"Hashing password of length {len(password_bytes)} bytes")
         salt = bcrypt.gensalt()
@@ -19,9 +16,7 @@ def hash_password(password: str) -> str:
         raise ValueError(f"Failed to hash password: {e}")
 
 def verify_password(password: str, hashed: str) -> bool:
-    """
-    Verify a password against a bcrypt hash with proper truncation.
-    """
+
     try:
         password_bytes = password.encode('utf-8')[:72]
         hashed_bytes = hashed.encode('utf-8')

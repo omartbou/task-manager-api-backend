@@ -7,19 +7,15 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import JWTError, jwt
 
-# Generate a secure secret key if not set in environment
 SECRET_KEY = os.getenv("SECRET_KEY", secrets.token_urlsafe(32))
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60
 
-# Setup security scheme
 security = HTTPBearer()
 
 
 def create_access_token(data: Dict[str, Any], expires_delta: Optional[datetime.timedelta] = None) -> str:
-    """
-    Create a JWT access token.
-    """
+
     to_encode = data.copy()
 
     if expires_delta:
@@ -33,9 +29,7 @@ def create_access_token(data: Dict[str, Any], expires_delta: Optional[datetime.t
 
 
 def decode_access_token(token: str) -> Optional[Dict[str, Any]]:
-    """
-    Decode and validate a JWT access token.
-    """
+
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         return payload
@@ -44,9 +38,7 @@ def decode_access_token(token: str) -> Optional[Dict[str, Any]]:
 
 
 def get_current_user_from_token(token: str) -> Dict[str, Any]:
-    """
-    Get current user from token with proper error handling.
-    """
+
     payload = decode_access_token(token)
     if not payload:
         raise HTTPException(
@@ -68,9 +60,6 @@ def get_current_user_from_token(token: str) -> Dict[str, Any]:
 
 
 def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)) -> Dict[str, Any]:
-    """
-    FastAPI dependency to get the current user from the Authorization header.
-    Use this in your endpoints: current_user: dict = Depends(get_current_user)
-    """
+
     token = credentials.credentials
     return get_current_user_from_token(token)

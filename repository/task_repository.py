@@ -23,10 +23,12 @@ class TaskRepository:
     def get_task_by_id(self, task_id: int):
         return self.db.query(Task).filter(Task.id == task_id).first()
 
-    def update(self, task_id: int, title: str):
+    def update(self, task_id: int, task_data) -> Task:
         task = self.db.query(Task).filter(Task.id == task_id).first()
-        if task :
-            task.title = title
+        if task:
+            task.title = task_data.title
+            task.description = task_data.description
+            task.completed = task_data.completed
             self.db.commit()
             self.db.refresh(task)
         return task

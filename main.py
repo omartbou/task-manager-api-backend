@@ -8,7 +8,7 @@ from router.user_router import router as user_router
 from router.auth_router import router as auth_router
 from router.task_router import router as task_router
 
-app = FastAPI()
+app = FastAPI(redirect_slashes=False)
 
 Base.metadata.create_all(bind=engine)
 app.add_middleware(

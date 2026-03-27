@@ -9,7 +9,7 @@ from schemas.task import TaskCreate, TaskResponse
 from repository.user_repository import UserRepository
 from services.user_service import UserService
 from schemas.user import UserCreate, UserResponse
-from utils.auth import get_current_user  # Import the same dependency
+from utils.auth import get_current_user
 
 router = APIRouter(prefix="/users", tags=["Users & Tasks"])
 
@@ -44,7 +44,7 @@ def create_task(
 @router.get("/tasks/", response_model=List[TaskResponse])
 def get_tasks(
         db: Session = Depends(get_db),
-        current_user: dict = Depends(get_current_user)  # Using the same dependency
+        current_user: dict = Depends(get_current_user)
 ):
     service = TaskService(TaskRepository(db))
     return service.get_tasks(
